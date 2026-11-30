@@ -5434,14 +5434,15 @@ window.addEventListener('keydown', (e)=>{
       if(!devModeEnabled && (player.x - player.radius < c-hw || player.x + player.radius > c+hw)){
         if(reviveInvulnTimer > 0){
         } else if(effects.shieldCharges > 0){
+        } else if(effects.shieldCharges > 0){
           effects.shieldCharges--; apiFetch('/power/use', { id:'shield' });
-          player.x = centerAt(scrollDist + H);
+          reviveInvulnTimer = 1.5;
           explodeShieldBreak(player.x, playerY);
         } else if(powerInventory.shield > 0){
           powerInventory.shield--; apiFetch('/power/use', { id:'shield' });
           savePowerInventory();
           renderAbilityHud();
-          player.x = centerAt(scrollDist + H);
+          reviveInvulnTimer = 1.5;
           explodeShieldBreak(player.x, playerY);
         } else {
           explode(player.x, playerY);
